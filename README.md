@@ -46,7 +46,7 @@ A modular, high-performance C++ implementation of the **Huffman Coding algorithm
 
 ### Huffman Coding Desktop GUI
 
-![Huffman Coding GUI](screenshots/huffman-gui.png)
+![Huffman Coding GUI](huffman-gui-png/huffman-gui-.jpg)
 
 Our desktop application provides an interactive interface for text compression and decompression, Huffman code visualization, encoded bitstream inspection, and compression efficiency analysis.
 
