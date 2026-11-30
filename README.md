@@ -40,6 +40,16 @@ A modular, high-performance C++ implementation of the **Huffman Coding algorithm
   - Standardized interfaces in `include/` designed for seamless linking with other members' modules upon pull request merge.
 
 ---
+---
+
+## 🖥️ Application Screenshot
+
+### Huffman Coding Desktop GUI
+
+![Huffman Coding GUI](screenshots/huffman-gui.png)
+
+Our desktop application provides an interactive interface for text compression and decompression, Huffman code visualization, encoded bitstream inspection, and compression efficiency analysis.
+
 
 ## 📁 Repository Structure (Member 1 Initial Push)
 
