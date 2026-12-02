@@ -24,12 +24,15 @@ target_include_directories(huffman_gui_lib PUBLIC
 
 # Core algorithmic modules library (Group 7 Core Modules)
 # Member 2 (Marsimoy Tesfaye): FrequencyAnalyzer
+# Member 4 (Mahlet Eyasu): HuffmanEncoder
 add_library(huffman_core_lib STATIC
     src/core/FrequencyAnalyzer.cpp
+    src/core/HuffmanEncoder.cpp
 )
 
 target_include_directories(huffman_core_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 # Windows system libraries for native Win32 GUI & Common Controls
@@ -67,3 +70,14 @@ target_link_libraries(test_frequency_analyzer PRIVATE
 )
 
 add_test(NAME FrequencyAnalyzerTest COMMAND test_frequency_analyzer)
+
+# Automated test executable for HuffmanEncoder (Member 4 Deliverable)
+add_executable(test_huffman_encoder
+    tests/test_huffman_encoder.cpp
+)
+
+target_link_libraries(test_huffman_encoder PRIVATE
+    huffman_core_lib
+)
+
+add_test(NAME HuffmanEncoderTest COMMAND test_huffman_encoder)
