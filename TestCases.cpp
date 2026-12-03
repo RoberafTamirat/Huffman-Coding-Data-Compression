@@ -19,13 +19,18 @@ int main() {
         cout << "5. Empty input\n";
         cout << "6. Single character\n";
         cout << "7. Enter your own text\n";
+        cout << "8. Text with spaces\n";
+        cout << "9. Numbers\n";
+        cout << "10. Special characters\n";
+        cout << "11. Mixed letters and numbers\n";
+        cout << "12. Long repeated characters\n";
         cout << "0. Exit\n";
         cout << "Choose: ";
 
         if (!(cin >> choice)) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid input. Enter a number from 0 to 7.\n";
+            cout << "Invalid input. Enter a valid menu number.\n";
             continue;
         }
 
@@ -57,6 +62,21 @@ int main() {
                 cout << "Enter text: ";
                 getline(cin, text);
                 break;
+            case 8:
+                text = "HELLO WORLD HUFFMAN CODING";
+                break;
+            case 9:
+                text = "12345678901234567890";
+                break;
+            case 10:
+                text = "!@#$%^&*()_+-=";
+                break;
+            case 11:
+                text = "ABC123 XYZ456";
+                break;
+            case 12:
+                text = string(100, 'A');
+                break;
             case 0:
                 cout << "Testing finished.\n";
                 return 0;
@@ -73,4 +93,3 @@ int main() {
 
     return 0;
 }
-

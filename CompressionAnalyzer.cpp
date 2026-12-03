@@ -97,11 +97,15 @@ CompressionStats CompressionAnalyzer::analyze(
 
     unordered_map<unsigned char, int> lengths;
     calculateCodeLengths(root, 0, lengths);
+for (const auto& item : frequency) {
+    stats.compressedPayloadBits +=
+        item.second * static_cast<uint64_t>(lengths[item.first]);
+}
 
-    for (const auto& item : frequency) {
-        stats.compressedPayloadBits +=
-            item.second * static_cast<uint64_t>(lengths[item.first]);
-    }
+stats.averageCodeLength =
+    static_cast<double>(stats.compressedPayloadBits) /
+    static_cast<double>(stats.originalBytes);
+   
 
     stats.compressedPayloadBytes =
         (stats.compressedPayloadBits + 7) / 8;
@@ -113,18 +117,18 @@ CompressionStats CompressionAnalyzer::analyze(
     stats.totalCompressedBytes =
         stats.compressedPayloadBytes + stats.headerBytes;
 
-    if (stats.totalCompressedBytes > 0) {
-        stats.compressionRatio =
-            static_cast<double>(stats.originalBytes) /
-            static_cast<double>(stats.totalCompressedBytes);
-    }
+   if (stats.compressedPayloadBytes > 0) {
+    stats.compressionRatio =
+        static_cast<double>(stats.originalBytes) /
+        static_cast<double>(stats.compressedPayloadBytes);
+}
 
-    if (stats.originalBytes > 0) {
-        stats.spaceSavedPercentage =
-            (1.0 -
-             static_cast<double>(stats.totalCompressedBytes) /
-             static_cast<double>(stats.originalBytes)) * 100.0;
-    }
+if (stats.originalBytes > 0) {
+    stats.spaceSavedPercentage =
+        (1.0 -
+         static_cast<double>(stats.compressedPayloadBytes) /
+         static_cast<double>(stats.originalBytes)) * 100.0;
+}
 
     deleteTree(root);
     return stats;
@@ -157,6 +161,9 @@ void CompressionAnalyzer::displayResults(
 
     cout << "Payload compression ratio: "
          << stats.compressionRatio << ":1\n";
+    
+        cout << "Average code length: "
+     << stats.averageCodeLength << " bits/character\n";
 
     cout << "Estimated space saved: "
          << stats.spaceSavedPercentage << "%\n";
