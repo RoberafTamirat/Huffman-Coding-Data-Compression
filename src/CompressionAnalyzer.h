@@ -13,6 +13,7 @@ struct CompressionStats {
     uint64_t totalCompressedBytes = 0;
     double compressionRatio = 0;
     double spaceSavedPercentage = 0;
+    double averageCodeLength = 0;
 };
 
 class CompressionAnalyzer {

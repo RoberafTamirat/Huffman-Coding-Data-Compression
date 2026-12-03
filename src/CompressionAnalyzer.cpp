@@ -105,6 +105,9 @@ CompressionStats CompressionAnalyzer::analyze(
 
     stats.compressedPayloadBytes =
         (stats.compressedPayloadBits + 7) / 8;
+        stats.averageCodeLength =
+    static_cast<double>(stats.compressedPayloadBits) /
+    static_cast<double>(stats.originalBytes);
 
     // 256 frequency-table entries, estimated as 4 bytes per entry.
     // This is an estimate; use the real header format for file-size results.
@@ -113,19 +116,19 @@ CompressionStats CompressionAnalyzer::analyze(
     stats.totalCompressedBytes =
         stats.compressedPayloadBytes + stats.headerBytes;
 
-    if (stats.totalCompressedBytes > 0) {
-        stats.compressionRatio =
-            static_cast<double>(stats.originalBytes) /
-            static_cast<double>(stats.totalCompressedBytes);
-    }
+   
+        if (stats.compressedPayloadBytes > 0) {
+    stats.compressionRatio =
+        static_cast<double>(stats.originalBytes) /
+        static_cast<double>(stats.compressedPayloadBytes);
+}
 
-    if (stats.originalBytes > 0) {
-        stats.spaceSavedPercentage =
-            (1.0 -
-             static_cast<double>(stats.totalCompressedBytes) /
-             static_cast<double>(stats.originalBytes)) * 100.0;
-    }
-
+if (stats.originalBytes > 0) {
+    stats.spaceSavedPercentage =
+        (1.0 -
+         static_cast<double>(stats.compressedPayloadBytes) /
+         static_cast<double>(stats.originalBytes)) * 100.0;
+}
     deleteTree(root);
     return stats;
 }
@@ -157,6 +160,9 @@ void CompressionAnalyzer::displayResults(
 
     cout << "Payload compression ratio: "
          << stats.compressionRatio << ":1\n";
+         
+         cout << "Average code length: "
+     << stats.averageCodeLength << " bits/character\n";
 
     cout << "Estimated space saved: "
          << stats.spaceSavedPercentage << "%\n";
