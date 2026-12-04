@@ -25,9 +25,12 @@ target_include_directories(huffman_gui_lib PUBLIC
 # Core algorithmic modules library (Group 7 Core Modules)
 # Member 2 (Marsimoy Tesfaye): FrequencyAnalyzer
 # Member 4 (Mahlet Eyasu): HuffmanEncoder
+# Member 5 (Hermela Tadios): HuffmanDecoder, FileHandler
 add_library(huffman_core_lib STATIC
     src/core/FrequencyAnalyzer.cpp
     src/core/HuffmanEncoder.cpp
+    src/core/HuffmanDecoder.cpp
+    src/core/FileHandler.cpp
 )
 
 target_include_directories(huffman_core_lib PUBLIC
@@ -81,3 +84,25 @@ target_link_libraries(test_huffman_encoder PRIVATE
 )
 
 add_test(NAME HuffmanEncoderTest COMMAND test_huffman_encoder)
+
+# Automated test executable for HuffmanDecoder (Member 5 Deliverable)
+add_executable(test_huffman_decoder
+    tests/test_huffman_decoder.cpp
+)
+
+target_link_libraries(test_huffman_decoder PRIVATE
+    huffman_core_lib
+)
+
+add_test(NAME HuffmanDecoderTest COMMAND test_huffman_decoder)
+
+# Automated test executable for FileHandler (Member 5 Deliverable)
+add_executable(test_file_handler
+    tests/test_file_handler.cpp
+)
+
+target_link_libraries(test_file_handler PRIVATE
+    huffman_core_lib
+)
+
+add_test(NAME FileHandlerTest COMMAND test_file_handler)
